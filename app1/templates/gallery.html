@@ -1,0 +1,1347 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Gallery | Vrundavan Caterers{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================================
+   GALLERY PAGE
+========================================================= */
+
+.gallery-page {
+    background: #fffaf4;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.gallery-header {
+    position: relative;
+    text-align: center;
+    padding: 100px 20px;
+
+    background:
+        linear-gradient(
+            rgba(50, 25, 12, 0.72),
+            rgba(50, 25, 12, 0.72)
+        ),
+        url("{% static 'images/gallery/food1.jpg' %}")
+        center/cover no-repeat;
+
+    color: white;
+}
+
+.gallery-header h1 {
+    margin: 0 0 12px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(40px, 6vw, 65px);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.gallery-header p {
+    margin: 0;
+
+    color: #f4d58d;
+
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.gallery-intro {
+    max-width: 760px;
+    margin: auto;
+
+    padding: 55px 20px 25px;
+
+    text-align: center;
+}
+
+.gallery-intro span {
+    color: #b8860b;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.gallery-intro h2 {
+    margin: 10px 0 15px;
+
+    color: #3d2415;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.gallery-intro p {
+    margin: 0;
+
+    color: #75675e;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   FILTER BUTTONS
+========================================================= */
+
+.filter-buttons {
+    display: flex;
+
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 25px 20px 40px;
+}
+
+.filter-buttons button {
+    padding: 11px 25px;
+
+    border: 1px solid #d8c3a5;
+    border-radius: 30px;
+
+    background: white;
+    color: #5a4030;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+}
+
+.filter-buttons button:hover {
+    border-color: #b8860b;
+    color: #b8860b;
+
+    transform: translateY(-2px);
+}
+
+.filter-buttons button.active {
+    background: #b8860b;
+    border-color: #b8860b;
+
+    color: white;
+
+    box-shadow:
+        0 6px 18px
+        rgba(184, 134, 11, 0.25);
+}
+
+
+/* =========================================================
+   GALLERY GRID
+========================================================= */
+
+.gallery-container {
+    width: min(1200px, calc(100% - 40px));
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+/* =========================================================
+   GALLERY ITEM
+========================================================= */
+
+.gallery-item {
+    position: relative;
+
+    height: 320px;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    background: #eee;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px
+        rgba(55, 35, 20, 0.12);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(55, 35, 20, 0.20);
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   IMAGE OVERLAY
+========================================================= */
+
+.gallery-item::after {
+    content: "VIEW PHOTO";
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(48, 27, 15, 0.48);
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.35s ease;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+
+/* Hidden images */
+
+.gallery-item.hidden {
+    display: none;
+}
+
+
+/* =========================================================
+   LIGHTBOX
+========================================================= */
+
+.lightbox {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background:
+        rgba(12, 8, 5, 0.95);
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+
+/* Main image */
+
+#lightbox-img {
+    max-width: 90vw;
+    max-height: 82vh;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 20px 70px
+        rgba(0, 0, 0, 0.6);
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.lightbox-close {
+    position: fixed;
+
+    top: 20px;
+    right: 25px;
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.12);
+
+    color: white;
+
+    font-size: 32px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+}
+
+.lightbox-close:hover {
+    background: #b8860b;
+
+    transform:
+        rotate(90deg);
+}
+
+
+/* =========================================================
+   NAVIGATION BUTTONS
+========================================================= */
+
+.lightbox-nav {
+    position: fixed;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.12);
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+}
+
+.lightbox-nav:hover {
+    background: #b8860b;
+}
+
+.lightbox-prev {
+    left: 25px;
+}
+
+.lightbox-next {
+    right: 25px;
+}
+
+
+/* =========================================================
+   CAPTION
+========================================================= */
+
+.lightbox-caption {
+    position: fixed;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    color: white;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+    text-align: center;
+
+    width: 90%;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .gallery-container {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 16px;
+    }
+
+    .gallery-item {
+        height: 280px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .gallery-header {
+        padding: 70px 20px;
+    }
+
+    .gallery-header p {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .gallery-intro {
+        padding:
+            40px 20px 15px;
+    }
+
+    .filter-buttons {
+        padding:
+            20px 15px 30px;
+
+        gap: 8px;
+    }
+
+    .filter-buttons button {
+        padding:
+            9px 17px;
+
+        font-size: 13px;
+    }
+
+    .gallery-container {
+        width:
+            calc(100% - 24px);
+
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .gallery-item {
+        height: 280px;
+
+        border-radius: 12px;
+    }
+
+    #lightbox-img {
+        max-width: 95vw;
+        max-height: 75vh;
+    }
+
+    .lightbox {
+        padding: 15px;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .lightbox-nav {
+        width: 42px;
+        height: 42px;
+
+        font-size: 20px;
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
+    }
+}
+
+</style>
+
+
+<!-- =========================================================
+     GALLERY PAGE
+========================================================= -->
+
+<div class="gallery-page">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <section class="gallery-header">
+
+        <h1>
+            Our Gallery
+        </h1>
+
+        <p>
+            Food • Salad • Parcel • Setup
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         INTRO
+    ====================================================== -->
+
+    <section class="gallery-intro">
+
+        <span>
+            A Taste of Our Work
+        </span>
+
+        <h2>
+            Explore Our Catering
+        </h2>
+
+        <p>
+            Take a look at our delicious food,
+            fresh salads, beautifully packed parcels
+            and professional catering setups by
+            Vrundavan Caterers.
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FILTER BUTTONS
+    ====================================================== -->
+
+    <div class="filter-buttons">
+
+        <button
+            class="active"
+            data-filter="all"
+        >
+            All
+        </button>
+
+        <button
+            data-filter="food"
+        >
+            Food
+        </button>
+
+        <button
+            data-filter="salad"
+        >
+            Salad
+        </button>
+
+        <button
+            data-filter="parcel"
+        >
+            Parcel
+        </button>
+
+        <button
+            data-filter="setup"
+        >
+            Setup
+        </button>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         GALLERY
+    ====================================================== -->
+
+    <section
+        class="gallery-container"
+        id="gallery"
+    >
+
+
+        <!-- =================================================
+             FOOD
+        ================================================== -->
+
+        <div
+            class="gallery-item food"
+            data-category="food"
+            data-title="Delicious Catering Food"
+        >
+
+            <img
+                src="{% static 'images/Masvadi.jpeg' %}"
+                alt="Delicious food by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div
+            class="gallery-item food"
+            data-category="food"
+            data-title="Delicious Catering Food"
+        >
+
+            <img
+                src="{% static 'images/veg_biryani.jpeg' %}"
+                alt="Delicious food by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div
+            class="gallery-item food"
+            data-category="food"
+            data-title="Delicious Catering Food"
+        >
+
+            <img
+                src="{% static 'images/sweet.jpeg' %}"
+                alt="Delicious food by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <div
+            class="gallery-item food"
+            data-category="food"
+            data-title="Special Catering Food"
+        >
+
+            <img
+                src="{% static 'images/pineapple_jilebi.jpeg' %}"
+                alt="Special catering food by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             SALAD
+        ================================================== -->
+
+        <div
+            class="gallery-item salad"
+            data-category="salad"
+            data-title="Fresh Salad"
+        >
+
+            <img
+                src="{% static 'images/salad1.jpeg' %}"
+                alt="Fresh salad by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <div
+            class="gallery-item salad"
+            data-category="salad"
+            data-title="Fresh Salad Selection"
+        >
+
+            <img
+                src="{% static 'images/salad2.jpeg' %}"
+                alt="Fresh salad selection by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div
+            class="gallery-item salad"
+            data-category="salad"
+            data-title="Fresh Salad Selection"
+        >
+
+            <img
+                src="{% static 'images/salad3.jpeg' %}"
+                alt="Fresh salad selection by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div
+            class="gallery-item salad"
+            data-category="salad"
+            data-title="Fresh Salad Selection"
+        >
+
+            <img
+                src="{% static 'images/salad4.jpeg' %}"
+                alt="Fresh salad selection by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div
+            class="gallery-item salad"
+            data-category="salad"
+            data-title="Fresh Salad Selection"
+        >
+
+            <img
+                src="{% static 'images/salad5.jpeg' %}"
+                alt="Fresh salad selection by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             PARCEL
+        ================================================== -->
+
+        <div
+            class="gallery-item parcel"
+            data-category="parcel"
+            data-title="Food Parcel"
+        >
+
+            <img
+                src="{% static 'images/parsal1.jpeg' %}"
+                alt="Food parcel by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <div
+            class="gallery-item parcel"
+            data-category="parcel"
+            data-title="Catering Parcel">
+
+            <img
+                src="{% static 'images/parsal2.jpeg' %}"
+                alt="Catering parcel by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div
+            class="gallery-item parcel"
+            data-category="parcel"
+            data-title="Catering Parcel">
+
+            <img
+                src="{% static 'images/parsal5.jpeg' %}"
+                alt="Catering parcel by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div
+            class="gallery-item parcel"
+            data-category="parcel"
+            data-title="Catering Parcel">
+
+            <img
+                src="{% static 'images/parsal4.jpeg' %}"
+                alt="Catering parcel by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             SETUP
+        ================================================== -->
+
+        <div
+            class="gallery-item setup"
+            data-category="setup"
+            data-title="Catering Setup"
+        >
+
+            <img
+                src="{% static 'images/setup1.jpeg' %}"
+                alt="Catering setup by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <div
+            class="gallery-item setup"
+            data-category="setup"
+            data-title="Beautiful Catering Setup"
+        >
+
+            <img
+                src="{% static 'images/setup2.jpeg' %}"
+                alt="Beautiful catering setup by Vrundavan Caterers"
+                loading="lazy"
+            >
+
+        </div>
+
+
+    </section>
+
+</div>
+
+
+
+<!-- =========================================================
+     LIGHTBOX
+========================================================= -->
+
+<div
+    class="lightbox"
+    id="lightbox"
+    aria-hidden="true"
+>
+
+
+    <!-- Close -->
+
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close gallery"
+    >
+        &times;
+    </button>
+
+
+    <!-- Previous -->
+
+    <button
+        class="lightbox-nav lightbox-prev"
+        id="lightboxPrev"
+        aria-label="Previous image"
+    >
+        &#10094;
+    </button>
+
+
+    <!-- Image -->
+
+    <img
+        id="lightbox-img"
+        src=""
+        alt="Gallery image"
+    >
+
+
+    <!-- Next -->
+
+    <button
+        class="lightbox-nav lightbox-next"
+        id="lightboxNext"
+        aria-label="Next image"
+    >
+        &#10095;
+    </button>
+
+
+    <!-- Caption -->
+
+    <div
+        class="lightbox-caption"
+        id="lightboxCaption"
+    ></div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* =================================================
+           ELEMENTS
+        ================================================== */
+
+        const items = Array.from(
+            document.querySelectorAll(
+                ".gallery-item"
+            )
+        );
+
+        const buttons =
+            document.querySelectorAll(
+                ".filter-buttons button"
+            );
+
+        const lightbox =
+            document.getElementById(
+                "lightbox"
+            );
+
+        const lightboxImg =
+            document.getElementById(
+                "lightbox-img"
+            );
+
+        const lightboxCaption =
+            document.getElementById(
+                "lightboxCaption"
+            );
+
+        const closeBtn =
+            document.getElementById(
+                "lightboxClose"
+            );
+
+        const prevBtn =
+            document.getElementById(
+                "lightboxPrev"
+            );
+
+        const nextBtn =
+            document.getElementById(
+                "lightboxNext"
+            );
+
+
+        /* =================================================
+           VARIABLES
+        ================================================== */
+
+        let visibleItems = items;
+
+        let currentIndex = 0;
+
+
+
+        /* =================================================
+           FILTER
+        ================================================== */
+
+        buttons.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+
+                        const category =
+                            this.dataset.filter;
+
+
+                        /* Remove active */
+
+                        buttons.forEach(
+                            function (btn) {
+
+                                btn.classList.remove(
+                                    "active"
+                                );
+
+                            }
+                        );
+
+
+                        /* Add active */
+
+                        this.classList.add(
+                            "active"
+                        );
+
+
+                        /* Reset visible */
+
+                        visibleItems = [];
+
+
+                        /* Filter images */
+
+                        items.forEach(
+                            function (item) {
+
+
+                                if (
+                                    category === "all" ||
+                                    item.dataset.category ===
+                                    category
+                                ) {
+
+                                    item.classList.remove(
+                                        "hidden"
+                                    );
+
+                                    visibleItems.push(
+                                        item
+                                    );
+
+                                } else {
+
+                                    item.classList.add(
+                                        "hidden"
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =================================================
+           OPEN LIGHTBOX
+        ================================================== */
+
+        items.forEach(
+            function (item) {
+
+                item.addEventListener(
+                    "click",
+                    function () {
+
+
+                        currentIndex =
+                            visibleItems.indexOf(
+                                this
+                            );
+
+
+                        showImage();
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =================================================
+           SHOW IMAGE
+        ================================================== */
+
+        function showImage() {
+
+
+            if (
+                !visibleItems.length
+            ) {
+
+                return;
+
+            }
+
+
+            const item =
+                visibleItems[
+                    currentIndex
+                ];
+
+
+            const image =
+                item.querySelector(
+                    "img"
+                );
+
+
+            lightboxImg.src =
+                image.src;
+
+
+            lightboxImg.alt =
+                image.alt;
+
+
+            lightboxCaption.textContent =
+                item.dataset.title || "";
+
+
+            lightbox.classList.add(
+                "show"
+            );
+
+
+            lightbox.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+
+            document.body.style.overflow =
+                "hidden";
+
+        }
+
+
+
+        /* =================================================
+           CLOSE LIGHTBOX
+        ================================================== */
+
+        function closeLightbox() {
+
+
+            lightbox.classList.remove(
+                "show"
+            );
+
+
+            lightbox.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+
+            document.body.style.overflow =
+                "";
+
+        }
+
+
+        closeBtn.addEventListener(
+            "click",
+            closeLightbox
+        );
+
+
+
+        /* =================================================
+           NEXT
+        ================================================== */
+
+        nextBtn.addEventListener(
+            "click",
+            function () {
+
+
+                if (
+                    !visibleItems.length
+                ) {
+
+                    return;
+
+                }
+
+
+                currentIndex =
+                    (
+                        currentIndex + 1
+                    ) %
+                    visibleItems.length;
+
+
+                showImage();
+
+            }
+        );
+
+
+
+        /* =================================================
+           PREVIOUS
+        ================================================== */
+
+        prevBtn.addEventListener(
+            "click",
+            function () {
+
+
+                if (
+                    !visibleItems.length
+                ) {
+
+                    return;
+
+                }
+
+
+                currentIndex =
+                    (
+                        currentIndex -
+                        1 +
+                        visibleItems.length
+                    ) %
+                    visibleItems.length;
+
+
+                showImage();
+
+            }
+        );
+
+
+
+        /* =================================================
+           KEYBOARD
+        ================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+
+                if (
+                    !lightbox.classList.contains(
+                        "show"
+                    )
+                ) {
+
+                    return;
+
+                }
+
+
+                if (
+                    event.key ===
+                    "Escape"
+                ) {
+
+                    closeLightbox();
+
+                }
+
+
+                if (
+                    event.key ===
+                    "ArrowRight"
+                ) {
+
+                    nextBtn.click();
+
+                }
+
+
+                if (
+                    event.key ===
+                    "ArrowLeft"
+                ) {
+
+                    prevBtn.click();
+
+                }
+
+            }
+        );
+
+
+
+        /* =================================================
+           BACKGROUND CLICK
+        ================================================== */
+
+        lightbox.addEventListener(
+            "click",
+            function (event) {
+
+
+                if (
+                    event.target ===
+                    lightbox
+                ) {
+
+                    closeLightbox();
+
+                }
+
+            }
+        );
+
+
+    }
+);
+
+</script>
+
+{% endblock %}

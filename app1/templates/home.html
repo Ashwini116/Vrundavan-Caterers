@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Vrundavan Caterers | Pure Veg Catering{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="hero-ultra" style="background-image: url('{% static "images/bg1.jpg" %}');">
+
+    <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-left">
+
+                <h1 class="hero-title">
+                    <span class="static-text">Pure Veg</span>
+
+                    <span class="typing-wrapper">
+                        <span id="typing"></span>
+                    </span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Authentic taste • Premium hygiene • Elegant service for
+                    Weddings, Birthdays, Housewarming Ceremonies, Corporate Events,
+                    Baby Showers, and Naming Ceremonies across Pune.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{% url 'booking' %}" class="btn glass-btn">
+                        Book Now
+                    </a>
+
+                    <a href="{% url 'gallery' %}" class="btn btn-outline">
+                        View Gallery
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+</section>
+
+<!-- ================= TRUST ================= -->
+<section class="trust-section">
+    <div class="container">
+
+        <h2 class="section-title">Why Trust Us</h2>
+
+        <div class="trust-grid">
+
+            <div class="trust-card">
+    <div class="icon">🍽</div>
+    <h4>100% Pure Veg</h4>
+    <p>Authentic vegetarian cuisine prepared with care.</p>
+</div>
+
+<div class="trust-card">
+    <div class="icon">⭐</div>
+    <h4>114+ Google Reviews</h4>
+    <p>Trusted by families across Pune.</p>
+</div>
+
+<div class="trust-card">
+    <div class="icon">👨‍🍳</div>
+    <h4>10+ Years Experience</h4>
+    <p>Professional chefs and dedicated service.</p>
+</div>
+
+<div class="trust-card highlight">
+    <div class="icon">🎉</div>
+    <h4>1000+ Events Catered</h4>
+    <p>Creating memorable celebrations every year.</p>
+</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+<section class="services-pro" id="services">
+    <div class="container">
+
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">
+            What We Offer to Make Your Event Special
+        </p>
+
+        <div class="service-grid">
+
+            <!-- Wedding Catering -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="{% static 'images/wedding.png' %}" alt="Wedding Catering">
+                </div>
+
+                <div class="service-content">
+                    <div class="icon-circle">💍</div>
+
+                    <h4>Wedding Catering</h4>
+
+                    <p>
+                        Exquisite menus and flawless service to make your big day truly memorable.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corporate Events -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="{% static 'images/corporate.jpg' %}" alt="Corporate Events">
+                </div>
+
+                <div class="service-content">
+                    <div class="icon-circle">💼</div>
+
+                    <h4>Corporate Events</h4>
+
+                    <p>
+                        Delicious and professional catering services for seminars, launches, and meetings.
+                    </p>
+                </div>
+                
+            </div>
+
+            <!-- Birthday Parties -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="{% static 'images/birthday.jpg' %}" alt="Birthday Parties">
+                </div>
+
+                <div class="service-content">
+                    <div class="icon-circle">🎂</div>
+
+                    <h4>Birthday Parties</h4>
+
+                    <p>
+                        Fun and flavor-packed menus perfect for birthday celebrations of all ages.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Baby Shower -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="{% static 'images/baby-shower.jpg' %}" alt="Baby Shower Catering">
+                </div>
+
+                <div class="service-content">
+                    <div class="icon-circle">👶</div>
+
+                    <h4>Baby Shower Catering</h4>
+
+                    <p>
+                        Celebrate the special moment with delicious, customized menus perfect for baby shower functions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Counters -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="{% static 'images/live.jpg' %}" alt="Live Food Counters">
+                </div>
+
+                <div class="service-content">
+                    <div class="icon-circle">🍲</div>
+
+                    <h4>Live Food Counters</h4>
+
+                    <p>
+                        Live dosa, chaat, and dessert counters that add excitement to your event.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Naming Ceremony -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="{% static 'images/naming.jpg' %}" alt="Naming Ceremony Catering">
+                </div>
+
+                <div class="service-content">
+                    <div class="icon-circle">🪔</div>
+
+                    <h4>Naming Ceremony Catering</h4>
+
+                    <p>
+                        Traditional and joyful menu offerings perfect for your baby's naming day celebrations.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials fade-scroll" id="testimonials">
+
+    <h2>What Our Clients Say</h2>
+
+    <p class="testimonial-subtitle">
+        Trusted by families across Pune for weddings, birthdays, housewarming ceremonies, and special occasions.
+    </p>
+
+    <div class="swiper testimonial-slider">
+
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        We ordered Pav Bhaji and Veg Biryani for our nephew's birthday party. They delivered on time and the taste was excellent. All our guests were happy, and we were fully satisfied with Vrundavan Caterers.
+                    </p>
+
+                    <div class="reviewer">
+                        <h4>Prajwal Herkal</h4>
+                        <span>2 months ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        We had a wonderful experience at our housewarming function. The team provided excellent service, and the food quality was outstanding. Everything was managed professionally.
+                    </p>
+
+                    <div class="reviewer">
+                        <h4>Dhananjay Shinde</h4>
+                        <span>1 month ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        It was a very good experience. The food quality was excellent, and all our guests enjoyed it very much. Overall, a great experience with Vrundavan Catering Services.
+                    </p>
+
+                    <div class="reviewer">
+                        <h4>Ishwar Badgujar & Ranjit Khatmode</h4>
+                        <span>4 months ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        The food was simply divine, the management team was incredibly helpful, and the staff ensured a smooth and enjoyable dining experience. Highly recommended for any special occasion.
+                    </p>
+
+                    <div class="reviewer">
+                        <h4>Google Review</h4>
+                        <span>1 year ago</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-pagination"></div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact fade-scroll" id="contact">
+
+    <div class="container">
+
+        <h2>Contact Vrundavan Caterers</h2>
+
+        <div class="contact-wrapper">
+
+            <!-- Contact Details -->
+            <div class="contact-box">
+
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <span>+91 83904 36166</span>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">💬</span>
+                    <span>WhatsApp: +91 83904 36166</span>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <span>Waghu, Chikhali Akurdi Road, Sane Chowk, Pune</span>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">📧</span>
+                    <span>info@vrundavancaterers.com</span>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">⭐</span>
+                    <span>5.0 Rating • 114+ Reviews</span>
+                </div>
+
+                <div class="contact-item">
+                    <span class="icon">🎉</span>
+                    <span>10+ Years Experience</span>
+                </div>
+
+                <div class="contact-buttons">
+                    <a href="https://wa.me/918390436166"
+                       target="_blank"
+                       class="btn whatsapp-btn">
+                        Chat on WhatsApp
+                    </a>
+
+                    <a href="{% url 'booking' %}" class="btn-outline">
+                        Book Event
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Google Map -->
+           <div class="map-box">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3779.7775043547585!2d73.8031428!3d18.6739777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b760a94fb04b%3A0xc3ad14ee0cd38b00!2sVrundavan%20Caterers!5e0!3m2!1sen!2sin!4v1781951824024!5m2!1sen!2sin"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
